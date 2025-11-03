@@ -1,0 +1,505 @@
+{
+  "name": "Pokemon Scrapper",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -896,
+        -80
+      ],
+      "id": "86f47936-c63f-4fb9-b40f-1a4cdd5f9e4a",
+      "name": "Click"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1qUF7WYTYPqYQo1JBBAsWmAmR1Nc_WZgUa9Bi0elyym0",
+          "mode": "list",
+          "cachedResultName": "Pokemon Tabla de Informacion",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qUF7WYTYPqYQo1JBBAsWmAmR1Nc_WZgUa9Bi0elyym0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "pokemons",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qUF7WYTYPqYQo1JBBAsWmAmR1Nc_WZgUa9Bi0elyym0/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -720,
+        -80
+      ],
+      "id": "534d7d56-1d53-44a7-88a7-bea4fb57a06c",
+      "name": "Obtener id de pokemons",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "L8FIt2smchj4XFVf",
+          "name": "Google Sheets - Julian Almario@gmail.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://pokeapi.co/api/v2/pokemon/{{ $json.ID }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -96,
+        -80
+      ],
+      "id": "697e78f3-19c7-4b63-bf6c-89ec95b4b8b6",
+      "name": "Obtener id de pokemon"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "254d7e91-ebb7-4693-b7b6-8ca1926cb2b7",
+              "name": "id",
+              "value": "={{ $json.id }}",
+              "type": "number"
+            },
+            {
+              "id": "209d5139-7740-4817-a4a8-a929bf98b66c",
+              "name": "name",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "5f8881e4-f949-4ae7-aa92-2b484305f11c",
+              "name": "types",
+              "value": "={{ $json.types[0].type.name }}",
+              "type": "string"
+            },
+            {
+              "id": "0830fd3a-884e-4621-b7c8-4967bfea4170",
+              "name": "photos.front",
+              "value": "={{ $json.sprites.front_default }}",
+              "type": "string"
+            },
+            {
+              "id": "5f0fb62c-e0ee-49f5-84d1-f0d7168d6be6",
+              "name": "photos.back",
+              "value": "={{ $json.sprites.back_default }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        128,
+        -80
+      ],
+      "id": "c35ca7b9-6a07-4617-98d7-432741db9be1",
+      "name": "Extraer datos del pokemon"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1qUF7WYTYPqYQo1JBBAsWmAmR1Nc_WZgUa9Bi0elyym0",
+          "mode": "list",
+          "cachedResultName": "Pokemon Tabla de Informacion",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qUF7WYTYPqYQo1JBBAsWmAmR1Nc_WZgUa9Bi0elyym0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "pokemons",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qUF7WYTYPqYQo1JBBAsWmAmR1Nc_WZgUa9Bi0elyym0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $json.id }}",
+            "Nombre": "={{ $json.name }}",
+            "Tipo": "={{ $json.types }}",
+            "Sprite Frontal": "={{ $json.photos.front }}",
+            "Sprite Posterior": "={{ $json.photos.back }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tipo",
+              "displayName": "Tipo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sprite Frontal",
+              "displayName": "Sprite Frontal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sprite Posterior",
+              "displayName": "Sprite Posterior",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        -80
+      ],
+      "id": "d10369aa-951a-4c50-9a52-45dc911ad0e3",
+      "name": "Actualizar informacion de pokemon",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "L8FIt2smchj4XFVf",
+          "name": "Google Sheets - Julian Almario@gmail.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## GoogleSheet\nObtener ids de los pokemon\n",
+        "height": 256,
+        "width": 272,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -784,
+        -176
+      ],
+      "typeVersion": 1,
+      "id": "d1a827eb-1aa6-4de4-adc5-c23370556aef",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1f1df723-1be3-418d-a497-22cd939be612",
+              "leftValue": "={{ $json.Nombre }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "915da686-30f3-4406-9c89-929f7c2b6b0b",
+              "leftValue": "={{ $json.Tipo }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -384,
+        -80
+      ],
+      "id": "9ee37fbb-f41d-44d0-8b46-76d94e9e4b3d",
+      "name": "Filtrar con pokemones a buscar"
+    },
+    {
+      "parameters": {
+        "content": "## Filtro\nUnicamente pasan los pokemon que no tienen nombre y tipo\n",
+        "height": 256,
+        "width": 352,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -512,
+        -176
+      ],
+      "typeVersion": 1,
+      "id": "0a6399ec-7349-4f1b-ae53-c5ae49af7051",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Http \nTraer informacion de los pokemon\n",
+        "height": 272,
+        "width": 400
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -144,
+        -192
+      ],
+      "typeVersion": 1,
+      "id": "0155ed40-cbee-4179-9798-53b6f08380a0",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## GoogleSheet\nGuardar la informacion de los pokemon en la tabla\n",
+        "height": 256,
+        "width": 272,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        336,
+        -176
+      ],
+      "typeVersion": 1,
+      "id": "bb8b1ef2-c2c3-4515-ad4e-1e6bec25239b",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "sendTo": "juliandavidalmario@gmail.com",
+        "subject": "Proceso de migracion termino",
+        "message": "=<h1>Proceso termino</h1>\n{{ $json.ID }} {{ $json.Nombre }} \n<h2> Nuevos Pokemon ({{ $json.ID.length }})</h2>\n     <br />\n{{ $json.ID }}\n     <br />\n{{ $json.Nombre }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        976,
+        -80
+      ],
+      "id": "097dab76-a5d2-4de8-bfc1-b95d6bf1e846",
+      "name": "Enviar notificacion",
+      "webhookId": "19b64843-6f03-48e7-b292-25b9cf7d6257",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ijohcynCLtDFbxS0",
+          "name": "Gmail - juliandavidalmario@gmail.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "Nombre"
+            },
+            {
+              "fieldToAggregate": "ID"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        656,
+        -80
+      ],
+      "id": "88c22d5e-31ce-4f01-9524-ad6f6dfe959b",
+      "name": "Agrupar items"
+    },
+    {
+      "parameters": {
+        "content": "## Agrupar\nAgrupar datos de salida",
+        "height": 272
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        624,
+        -176
+      ],
+      "typeVersion": 1,
+      "id": "de0dcd42-ea0a-4a09-8da3-b7f34d1aea8c",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Correo\nEnviar correo con el resumen del proceso\n",
+        "height": 256,
+        "width": 352,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        896,
+        -160
+      ],
+      "typeVersion": 1,
+      "id": "37a1f8a0-c64f-4286-9acb-a8f2f50a07d4",
+      "name": "Sticky Note5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Click": {
+      "main": [
+        [
+          {
+            "node": "Obtener id de pokemons",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener id de pokemons": {
+      "main": [
+        [
+          {
+            "node": "Filtrar con pokemones a buscar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener id de pokemon": {
+      "main": [
+        [
+          {
+            "node": "Extraer datos del pokemon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer datos del pokemon": {
+      "main": [
+        [
+          {
+            "node": "Actualizar informacion de pokemon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtrar con pokemones a buscar": {
+      "main": [
+        [
+          {
+            "node": "Obtener id de pokemon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actualizar informacion de pokemon": {
+      "main": [
+        [
+          {
+            "node": "Agrupar items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agrupar items": {
+      "main": [
+        [
+          {
+            "node": "Enviar notificacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "28bd2fa4-407d-49d6-bbb7-8488db92cf8f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "aa1bbf9e5e258f9f6217d32f3a356ac1b4618f9f262fd8f289b46ec4076b8e91"
+  },
+  "id": "YpwXu5I4AsnDvtkZ",
+  "tags": [
+    {
+      "createdAt": "2025-10-28T03:44:44.966Z",
+      "updatedAt": "2025-10-28T03:44:44.966Z",
+      "id": "0FjTC2XVI6KSMl6u",
+      "name": "pokemon"
+    },
+    {
+      "createdAt": "2025-10-28T03:44:51.353Z",
+      "updatedAt": "2025-10-28T03:44:51.353Z",
+      "id": "Tt2GakquNSh4w6aZ",
+      "name": "first workflow"
+    }
+  ]
+}
